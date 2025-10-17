@@ -7,3 +7,7 @@ A tool can be:
 5.Marked for repair: When a tool is broken it can be returned and marked for "in need of repair". Members marked as possible repair men will be notified for the location.
 6.Marked as not returned as per the agreed loan period. Members will be notified a day before the return date as a reminder to return the tool. Fees should be charged if return is overdue.
 7. Marked as lost: current holder should be given a day to try to find it. If not found it should be replaced or fine should be payed equal to the estimated cost.
+
+
+Language:
+The user/member **borrows** the tool. The service **loans** the tool.
