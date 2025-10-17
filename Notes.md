@@ -12,7 +12,7 @@ On domain events dispatching:
     1. This will ensure that we dont tie our domain entities with EF and other ORMs can be used freely.
     1. If we want to use EF for database schemas, migrations etc. We can have **internal** entities in the infra layer and not use them anywhere else. We can also use them along with mORMs like Dapper who can handle reading and writing so that we don't have to use scripts for database creation, alteration, seeding etc.
 2. Use MediatR's pipeline behavior to wrap requests that require transactional persistence.
-    2. One option is to have the save changes in the pipeline behavior class and skip the UnitOfWork save changes which will result in no checkpoints between different entity writes/updates (repository method should deffinetly not have save changes internally).
+    2.1 One option is to have the save changes in the pipeline behavior class and skip the UnitOfWork save changes which will result in no checkpoints between different entity writes/updates (repository method should deffinetly not have save changes internally).
     2. Have the SaveChanges call from the Unit of work from handler so that you have checkpoints if you have multiple savechanges calls in one request, although following one the **one aggregate one transaction** rule by Eric evans this case should be avoided, so you will probably end up with a single SaveChanges call per handler invocation anyway.
 
 **Atomic multi aggregate transactions** vs **Eventual consistency** -> Investigate mechanisms for handling async fails like power or service outages.
