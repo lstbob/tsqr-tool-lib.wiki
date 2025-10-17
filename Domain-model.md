@@ -5,4 +5,4 @@ A tool can be:
 3. Cancel reservation: A member can cancel reservation at any time.the next user in line is notified immediately. If there is no one inline it is marked as available. The max reservation period is reset.
 4.Returned: After a tool is returned. the next user in line is notified immediately. If there is no one inline it is marked as available. The reservation period is reset.
 5.Marked for repair: When a tool is broken it can be returned and marked for "in need of repair". Members marked as possible repair men will be notified for the location.
-6.Marked as not returned as per the agreed loan period. Members will be notified a day before the return date as a reminder to return the tool. LA
+6.Marked as not returned as per the agreed loan period. Members will be notified a day before the return date as a reminder to return the tool. Fees should be charged if return is overdue.
