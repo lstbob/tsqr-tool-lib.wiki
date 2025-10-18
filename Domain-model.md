@@ -10,9 +10,37 @@
 7. Marked as lost: current holder should be given a day to try to find it. If not found it should be replaced or fine should be payed equal to the estimated cost.
 
 ## Loan
+1. A loan is possible only for eligible members.
+2. A loan can contain multiple items with their respective policies that are responsible for the given tool type.
+
 * Identity: loanId
-* Attributes: inventoryItemId, memberId, checkoutTime, dueTime, returnTime, status ∈ {Active, Overdue, Returned, Lost}, fineAccrued
+* Attributes: List<inventoryItemId>, memberId, checkoutTime, dueTime, returnTime, status ∈ {Active, Overdue, Returned, Lost}, fineAccrued
 * Behaviour: checkout validation (eligibility, reservations), return processing, compute fines, trigger maintenance if damaged.
+
+## Reservation
+* Identity: reservationId
+* Attributes: memberId, inventoryItemId or toolId (for hold on any copy), locationId, startTime, endTime, status ∈ {Pending, Confirmed, Expired, Cancelled}, createdAt
+* Behaviour: reserve an item, confirm hold, expire/cancel rules.
+
+## Policy
+* Identity: policyId
+* Attributes: rules for max loan duration per toolType and membershipType, late fee calculation rules, deposit rules, country-specific legal constraints, age/cert requirements
+* Behaviour: supply rule evaluations: maxLoanDays(toolType, membershipType, location), lateFeePerDay, depositRequired.
+
+## Location
+* Identity: locationId (or branchId)
+* Attributes: address (country, region), timezone, openingHours, capacity, shippingSupported (bool), regionalPolicies
+* Behaviour: availability calendars, transfer requests between locations.
+
+## Member
+* Identity: memberId
+* Attributes: userRef (external auth service id), status ∈ {Active, Suspended, Banned}, membershipType, entitlements, holds, internationalAddress, age, certifications
+* Behaviour: check eligibility, suspend for policy violations, compute outstanding balances.
+
+
+
+
+
 
 Language:
 The user/member **borrows** the tool. The service **loans** the tool.
