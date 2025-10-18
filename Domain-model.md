@@ -1,4 +1,5 @@
-##Domain Model##
+# Domain Model
+
 #Tool#
 1. Registered : After a user becomes a a tool library **member** they can register tools that can be loaned(borrowed) by other users. The register process includes specifying all details of the item like model, manufacturer, description, tool type, time it has been used (amortization rate "low" "medium" high). After registration the tool should have scarcity level for the given location 
 2. Loaned: A tool can be only loaned if it is available or if reservation for it has kicked in and has transitioned to an active loan. A tool can only be loaned by a member that is eligible (approved by admin after providing details about themself so that scams and steals are avoided). Max duration and renewal is decided by the policy for the tool type.
